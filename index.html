@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Trombinoscope YCL" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b4a6f" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png" />
+  <link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png" />
+
+  <title>Trombinoscope du Yacht Club — Espace Membre</title>
+  <style>
+    :root {
+      --bg-page: #edf2f7;
+      --header-bg: #0b4a6f;
+      --header-bg-dark: #073552;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --link-blue: #1877f2;
+      --accent-green: #169b78;
+      --danger-red: #dc2626;
+      --border-light: #e2e8f0;
+      --info-bg: #e0f2fe;
+      --info-border: #0284c7;
+      --auth-bg: #f1f5f9;
+      --pill-bg: rgba(255, 255, 255, 0.14);
+      --pill-border: rgba(255, 255, 255, 0.25);
+      --radius-card: 16px;
+      --radius-pill: 999px;
+      --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      padding-bottom: 40px;
+    }
+
+    .top-header {
+      background: linear-gradient(180deg, var(--header-bg) 0%, var(--header-bg-dark) 100%);
+      color: #ffffff;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(7, 53, 82, 0.2);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background-color: var(--accent-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 1px;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--pill-border);
+      background-color: var(--pill-bg);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pill-btn.is-active {
+      background-color: #ffffff;
+      color: var(--header-bg-dark);
+      border-color: #ffffff;
+    }
+
+    .main-content {
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .view-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .view-panel.is-visible {
+      display: flex;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-photo-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #dbeafe;
+      border: 1px solid var(--border-light);
+    }
+
+    #view-trombinoscope .hero-photo-wrap {
+      aspect-ratio: 16 / 7;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    .photo-subtle-action {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s ease;
+    }
+
+    .photo-subtle-action:hover {
+      color: var(--header-bg);
+      text-decoration: underline;
+    }
+
+    .club-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 4px 4px 2px;
+    }
+
+    .club-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--link-blue);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .club-link:hover {
+      color: #0f56b3;
+    }
+
+    .link-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .icon-globe {
+      border: 2px solid #0b4a6f;
+      color: #0b4a6f;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .icon-fb {
+      background-color: #1877f2;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .section-heading {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .section-lead {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 400px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #f8fafc;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--header-bg);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(11, 74, 111, 0.12);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .photo-upload-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      background-color: #f8fafc;
+    }
+
+    .avatar-preview {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #e2e8f0;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--header-bg);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--header-bg-dark);
+    }
+
+    .btn-soft {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      background-color: #e0f2fe;
+      color: #073552;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-soft:hover {
+      background-color: #bae6fd;
+    }
+
+    .btn-danger-sm {
+      padding: 6px 10px;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      background-color: #fef2f2;
+      color: var(--danger-red);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-box {
+      background-color: var(--auth-bg);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .auth-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .auth-text {
+      font-size: 0.94rem;
+      color: #1e293b;
+      line-height: 1.52;
+      margin-bottom: 14px;
+    }
+
+    .accept-card {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .accept-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--header-bg);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .accept-label {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .profile-summary-banner {
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .trombi-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .validated-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .search-bar {
+      margin-bottom: 14px;
+    }
+
+    .members-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .member-card {
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 14px;
+      background-color: #ffffff;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .member-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .member-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .member-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #e2e8f0;
+      flex-shrink: 0;
+      border: 1px solid #cbd5e1;
+    }
+
+    .member-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .member-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .member-subtitle {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .member-quick-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: #f1f5f9;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .member-side-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .icon-action-btn {
+      width: 44px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .icon-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-eye {
+      background-color: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0f172a;
+    }
+
+    .btn-eye.is-open {
+      background-color: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .btn-trash {
+      background-color: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #be123c;
+    }
+
+    .member-details {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .member-details.is-open {
+      display: flex;
+    }
+
+    .detail-line {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .detail-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-value {
+      font-size: 0.96rem;
+      color: #0f172a;
+      padding-left: 2px;
+    }
+
+    .phone-picker-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .phone-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #7dd3fc;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .phone-pill-btn:hover {
+      background-color: #bae6fd;
+    }
+
+    .phone-choice-menu {
+      display: none;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+    }
+
+    .phone-choice-menu.is-visible {
+      display: flex;
+    }
+
+    .choice-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .choice-call {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .choice-sms {
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+
+    .detail-email-link {
+      color: #1d4ed8;
+      font-size: 0.96rem;
+      font-weight: 500;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .detail-email-link:hover {
+      text-decoration: underline;
+    }
+
+    .member-notes {
+      font-size: 0.88rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .member-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .help-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #334155;
+      font-size: 0.94rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-badge" aria-hidden="true">🪪</div>
+        <div>
+          <h1 class="brand-title">Trombinoscope du Yacht Club</h1>
+          <p class="brand-subtitle">by Azzura · Espace Membre</p>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Navigation principale">
+        <button type="button" class="pill-btn is-active" data-view="trombinoscope">⛵ Trombinoscope</button>
+        <button type="button" class="pill-btn" data-view="profil">👤 Ma fiche</button>
+        <button type="button" class="pill-btn" data-view="import">📥 Importer</button>
+        <button type="button" class="pill-btn" data-view="aide" aria-label="Aide" title="Aide">❓</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="view-panel is-visible" id="view-trombinoscope">
+        <section class="card">
+          <div class="hero-photo-wrap">
+            <img
+              id="heroPhotoImg"
+              src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230b4a6f%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%237dd3fc%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22sea%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230284c7%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22800%22%20height%3D%22335%22%20fill%3D%22url%28%23sky%29%22/%3E%3Cpath%20d%3D%22M0%20305%20Q160%20270%20330%20300%20T660%20290%20T800%20302%20L800%20335%20L0%20335%20Z%22%20fill%3D%22%23334155%22%20opacity%3D%220.5%22/%3E%3Crect%20y%3D%22330%22%20width%3D%22800%22%20height%3D%22170%22%20fill%3D%22url%28%23sea%29%22/%3E%3Cpath%20d%3D%22M165%20352%20L345%20352%20L322%20378%20L182%20378%20Z%22%20fill%3D%22%23ffffff%22/%3E%3Cline%20x1%3D%22260%22%20y1%3D%22105%22%20x2%3D%22260%22%20y2%3D%22352%22%20stroke%3D%22%231e293b%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M256%20115%20L188%20340%20L256%20340%20Z%22%20fill%3D%22%23f8fafc%22/%3E%3Cpath%20d%3D%22M264%20120%20Q342%20220%20330%20340%20L264%20340%20Z%22%20fill%3D%22%23dc2626%22/%3E%3Cpath%20d%3D%22M395%20366%20L615%20366%20L588%20396%20L415%20396%20Z%22%20fill%3D%22%23ffffff%22/%3E%3Cline%20x1%3D%22510%22%20y1%3D%2292%22%20x2%3D%22510%22%20y2%3D%22366%22%20stroke%3D%22%231e293b%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M506%20102%20L435%20352%20L506%20352%20Z%22%20fill%3D%22%23e2e8f0%22/%3E%3Cpath%20d%3D%22M514%20102%20Q620%20208%20598%20352%20L514%20352%20Z%22%20fill%3D%22%23169b78%22/%3E%3Ctext%20x%3D%22400%22%20y%3D%22452%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EYacht%20Club%20du%20Lavandou%3C/text%3E%3C/svg%3E"
+              alt="Voiliers du Yacht Club du Lavandou"
+              class="hero-photo"
+              onerror="this.onerror=null;if(typeof DEFAULT_HERO_SVG!=='undefined')this.src=DEFAULT_HERO_SVG;"
+            />
+          </div>
+
+          <div class="photo-toolbar">
+            <button type="button" id="resetHeroPhotoBtn" class="photo-subtle-action" style="display:none;">
+              ↺ Illustration par défaut
+            </button>
+            <label for="heroPhotoInput" class="photo-subtle-action" style="margin-bottom:0;">
+              Changer la photo
+            </label>
+            <input type="file" id="heroPhotoInput" accept="image/*" style="display:none;" />
+          </div>
+
+          <div class="club-links">
+            <a
+              href="https://www.yclavandou.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="club-link"
+            >
+              <span class="link-icon icon-globe" aria-hidden="true">🌐</span>
+              <span>Site du Yacht Club du Lavandou</span>
+            </a>
+
+            <a
+              href="https://www.facebook.com/share/1A492xvb8b/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="club-link"
+            >
+              <span class="link-icon icon-fb" aria-hidden="true">f</span>
+              <span>Facebook du Yacht Club du Lavandou</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-heading">Membres du Yacht Club (<span id="memberCount">0</span>)</h2>
+
+          <div class="trombi-meta-bar">
+            <span class="validated-badge">✓ Fiches validées · Lecture seule</span>
+            <span id="trombiVersionInfo">Tri alphabétique par prénom</span>
+          </div>
+
+          <div class="search-bar">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Rechercher par prénom, nom, bateau, port, rôle..."
+            />
+          </div>
+          <div id="membersList" class="members-list"></div>
+        </section>
+      </div>
+
+      <div class="view-panel" id="view-profil">
+        <section class="card">
+          <h2 class="section-heading">Ma fiche (à envoyer au club)</h2>
+          <p class="section-lead">
+            Renseignez votre fiche, acceptez l'autorisation, puis créez le fichier à transmettre au Yacht Club. Le club valide la fiche et renvoie le trombinoscope mis à jour. Tout ce que vous renseignez sera visible des autres membres : laissez vide ce que vous ne voulez pas montrer.
+          </p>
+
+          <div id="profileStatusBanner" class="profile-summary-banner" style="display:none;">
+            <span id="profileStatusText">Fiche enregistrée</span>
+            <button type="button" id="delProfileBtn" class="btn-danger-sm" onclick="deleteSingleProfile()">🗑️ Effacer ma fiche</button>
+          </div>
+
+          <form id="memberForm" class="form-grid">
+            <div class="photo-upload-box">
+              <img
+                id="avatarPreview"
+                class="avatar-preview"
+                alt="Aperçu photo"
+                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23cbd5e1%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2238%22%20r%3D%2218%22%20fill%3D%22%2364748b%22/%3E%3Cpath%20d%3D%22M20%2088%20C20%2068%2080%2068%2080%2088%22%20fill%3D%22%2364748b%22/%3E%3C/svg%3E"
+              />
+              <div style="flex:1;">
+                <label for="memberPhotoInput">Photo du membre (optionnel)</label>
+                <input type="file" id="memberPhotoInput" accept="image/*" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label for="firstName">Prénom *</label>
+                <input type="text" id="firstName" required placeholder="Ex. Jean" />
+              </div>
+              <div>
+                <label for="lastName">Nom *</label>
+                <input type="text" id="lastName" required placeholder="Ex. Dupont" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label for="boatName">Nom du bateau</label>
+                <input type="text" id="boatName" placeholder="Ex. Azzura" />
+              </div>
+              <div>
+                <label for="portName">Port d'attache</label>
+                <input type="text" id="portName" placeholder="Ex. Le Lavandou / Hyères" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label for="phone">Téléphone mobile</label>
+                <input type="tel" id="phone" placeholder="Ex. 06 12 34 56 78" />
+              </div>
+              <div>
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="Ex. prenom@exemple.fr" />
+              </div>
+            </div>
+
+            <div>
+              <label for="role">Rôle au club</label>
+              <select id="role">
+                <option value="Propriétaire / Skipper">Propriétaire / Skipper</option>
+                <option value="Équipier">Équipier</option>
+                <option value="Membre du Bureau">Membre du Bureau</option>
+                <option value="Membre Sympathisant">Membre Sympathisant</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="notes">Présentation / Disponibilités navigation</label>
+              <textarea id="notes" placeholder="Sorties à la journée, régates, croisières..."></textarea>
+            </div>
+
+            <div class="auth-box">
+              <h2 class="auth-title">Autorisation</h2>
+              <p class="auth-text">
+                En envoyant ma fiche, j'autorise le Yacht Club du Lavandou à utiliser les informations que j'ai choisi de rendre visibles pour le trombinoscope du club. Ce trombinoscope n'est pas publié sur Internet : il est réservé aux membres du club. Je peux à tout moment demander au bureau de modifier ou de retirer ma fiche, qui sera de toute façon supprimée si je quitte le club.
+              </p>
+
+              <label class="accept-card" for="acceptAuthCheckbox">
+                <input type="checkbox" id="acceptAuthCheckbox" />
+                <span class="accept-label">J'ai lu et j'accepte</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary">📄 Enregistrer et créer mon fichier d'envoi</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="view-panel" id="view-import">
+        <section class="card">
+          <h2 class="section-heading">Importer le trombinoscope</h2>
+          <p class="section-lead">
+            Téléchargez d'abord le fichier <code>.json</code> reçu (enregistré dans le dossier Téléchargements), puis sélectionnez-le ci-dessous : l'importation se lance aussitôt, sans doublon, et classe la liste par prénom.
+          </p>
+          <div class="form-grid">
+            <label for="importJsonInput">Choisir le fichier .json du Yacht Club</label>
+            <input type="file" id="importJsonInput" accept=".json,application/json" multiple />
+          </div>
+        </section>
+      </div>
+
+      <div class="view-panel" id="view-aide">
+        <section class="card">
+          <h2 class="section-heading">Aide — Comment fonctionne l'application</h2>
+          <ul class="help-list">
+            <li><strong>Trombinoscope :</strong> Fiches validées par le club, classées par prénom et filtrables par la barre de recherche. Appuyez sur <strong>👁️</strong> pour voir les coordonnées, sur le numéro pour <strong>Appeler</strong> ou <strong>Envoyer un SMS</strong>, ou sur <strong>🗑️</strong> pour retirer une fiche de l'affichage local. Sous l'illustration, « Changer la photo » personnalise l'image d'accueil.</li>
+            <li><strong>Ma fiche :</strong> Remplissez votre fiche (photo, bateau, port, téléphone, e-mail, rôle, présentation), cochez « J'ai lu et j'accepte », puis cliquez sur « Enregistrer et créer mon fichier d'envoi ». Transmettez le fichier <code>.json</code> téléchargé au Yacht Club.</li>
+            <li><strong>Importer :</strong> Choisissez le fichier <code>.json</code> reçu du club : l'importation démarre aussitôt, ajoute ou met à jour les fiches sans doublon et classe la liste par prénom.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SINGLE_PROFILE_KEY = "ycl_member_unique_fiche_v1";
+    const MEMBERS_LIST_KEY = "ycl_member_trombinoscope_v1";
+    const HERO_PHOTO_KEY = "ycl_member_hero_photo_v1";
+    const MEMBER_UID_KEY = "ycl_member_uid_v1";
+
+    function getMemberUid() {
+      try {
+        let v = localStorage.getItem(MEMBER_UID_KEY);
+        if (!v) {
+          v = "mbr_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem(MEMBER_UID_KEY, v);
+        }
+        return v;
+      } catch (e) {
+        return "mbr_" + Math.random().toString(36).slice(2, 10);
+      }
+    }
+
+    const DEFAULT_HERO_SVG = "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230b4a6f%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%237dd3fc%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22sea%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230284c7%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22800%22%20height%3D%22335%22%20fill%3D%22url%28%23sky%29%22/%3E%3Cpath%20d%3D%22M0%20305%20Q160%20270%20330%20300%20T660%20290%20T800%20302%20L800%20335%20L0%20335%20Z%22%20fill%3D%22%23334155%22%20opacity%3D%220.5%22/%3E%3Crect%20y%3D%22330%22%20width%3D%22800%22%20height%3D%22170%22%20fill%3D%22url%28%23sea%29%22/%3E%3Cpath%20d%3D%22M165%20352%20L345%20352%20L322%20378%20L182%20378%20Z%22%20fill%3D%22%23ffffff%22/%3E%3Cline%20x1%3D%22260%22%20y1%3D%22105%22%20x2%3D%22260%22%20y2%3D%22352%22%20stroke%3D%22%231e293b%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M256%20115%20L188%20340%20L256%20340%20Z%22%20fill%3D%22%23f8fafc%22/%3E%3Cpath%20d%3D%22M264%20120%20Q342%20220%20330%20340%20L264%20340%20Z%22%20fill%3D%22%23dc2626%22/%3E%3Cpath%20d%3D%22M395%20366%20L615%20366%20L588%20396%20L415%20396%20Z%22%20fill%3D%22%23ffffff%22/%3E%3Cline%20x1%3D%22510%22%20y1%3D%2292%22%20x2%3D%22510%22%20y2%3D%22366%22%20stroke%3D%22%231e293b%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M506%20102%20L435%20352%20L506%20352%20Z%22%20fill%3D%22%23e2e8f0%22/%3E%3Cpath%20d%3D%22M514%20102%20Q620%20208%20598%20352%20L514%20352%20Z%22%20fill%3D%22%23169b78%22/%3E%3Ctext%20x%3D%22400%22%20y%3D%22452%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EYacht%20Club%20du%20Lavandou%3C/text%3E%3C/svg%3E";
+
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23cbd5e1%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2238%22%20r%3D%2218%22%20fill%3D%22%2364748b%22/%3E%3Cpath%20d%3D%22M20%2088%20C20%2068%2080%2068%2080%2088%22%20fill%3D%22%2364748b%22/%3E%3C/svg%3E";
+
+    let singleProfile = null;
+    let members = [];
+    let currentPhotoData = "";
+    const expandedMemberIds = new Set();
+    let activePhoneMenuMemberId = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function normalizeKeyPart(val) {
+      return String(val || "")
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function getMemberDedupeKey(item) {
+      const fn = normalizeKeyPart(item.firstName);
+      const ln = normalizeKeyPart(item.lastName);
+      const em = normalizeKeyPart(item.email);
+      if (fn || ln) {
+        return `person:${fn}|${ln}`;
+      }
+      if (em) {
+        return `email:${em}`;
+      }
+      if (item.id) {
+        return `id:${normalizeKeyPart(item.id)}`;
+      }
+      return "";
+    }
+
+    function sortMembersByFirstName(list) {
+      return [...list].sort((a, b) => {
+        const firstA = (a.firstName || "").trim();
+        const firstB = (b.firstName || "").trim();
+        const cmpFirst = firstA.localeCompare(firstB, "fr", { sensitivity: "base" });
+        if (cmpFirst !== 0) return cmpFirst;
+        const lastA = (a.lastName || "").trim();
+        const lastB = (b.lastName || "").trim();
+        return lastA.localeCompare(lastB, "fr", { sensitivity: "base" });
+      });
+    }
+
+    function pickFirstNonEmpty(obj, keys) {
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+          return String(obj[k]).trim();
+        }
+      }
+      return "";
+    }
+
+    function normalizeMemberItem(item, index = 0) {
+      if (!item || typeof item !== "object") return null;
+      const src = (item.fiche && typeof item.fiche === "object")
+        ? item.fiche
+        : ((item.member && typeof item.member === "object")
+          ? item.member
+          : ((item.data && typeof item.data === "object" && !Array.isArray(item.data)) ? item.data : item));
+
+      const firstName = pickFirstNonEmpty(src, ["firstName", "prenom", "first_name", "givenName"]);
+      const lastName = pickFirstNonEmpty(src, ["lastName", "nom", "last_name", "familyName"]);
+      const email = pickFirstNonEmpty(src, ["email", "mail", "e_mail", "courriel"]);
+      if (!firstName && !lastName && !email) return null;
+
+      const boatName = pickFirstNonEmpty(src, ["boatName", "boat", "bateau", "boat_name", "vessel"]);
+      const portName = pickFirstNonEmpty(src, ["portName", "harbor", "harbour", "port", "homePort", "home_port", "portAttache"]);
+      const phone = pickFirstNonEmpty(src, ["phone", "telephone", "tel", "mobile", "gsm"]);
+      const role = pickFirstNonEmpty(src, ["role", "statutMembre", "typeMembre", "statut", "roleClub"]);
+      const notes = pickFirstNonEmpty(src, ["notes", "bio", "presentation", "commentaire", "description", "notesNav"]);
+      const photo = pickFirstNonEmpty(src, ["photo", "avatar", "image", "picture", "photoUrl"]);
+
+      const rawId = pickFirstNonEmpty(src, ["id", "memberId"]);
+      const slugBase = `mbr-${normalizeKeyPart(firstName)}-${normalizeKeyPart(lastName)}-${normalizeKeyPart(email)}`
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      const id = (rawId && rawId !== "fiche-membre-unique")
+        ? rawId
+        : (slugBase || `mbr-row-${index + 1}`);
+
+      return {
+        id,
+        firstName,
+        lastName,
+        boatName,
+        portName,
+        phone,
+        email,
+        role,
+        notes,
+        photo
+      };
+    }
+
+    function mergeMemberRecords(prev, next) {
+      return Object.assign({}, next, { id: prev.id || next.id });
+    }
+
+    function deduplicateAndSortMembers(rawList) {
+      const mapByKey = new Map();
+      (rawList || []).forEach((item, index) => {
+        const cleanItem = normalizeMemberItem(item, index);
+        if (!cleanItem) return;
+        const key = getMemberDedupeKey(cleanItem);
+        if (!key) return;
+
+        if (mapByKey.has(key)) {
+          mapByKey.set(key, mergeMemberRecords(mapByKey.get(key), cleanItem));
+        } else {
+          mapByKey.set(key, cleanItem);
+        }
+      });
+      const seenIds = new Set();
+      const list = Array.from(mapByKey.values()).map((rec, idx) => {
+        let id = String(rec.id || "").trim() || `mbr-item-${idx + 1}`;
+        let n = 2;
+        while (seenIds.has(id)) { id = id + "-" + n; n++; }
+        seenIds.add(id);
+        return id === rec.id ? rec : Object.assign({}, rec, { id });
+      });
+      return sortMembersByFirstName(list);
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.view === viewName);
+      });
+      document.querySelectorAll(".view-panel").forEach((panel) => {
+        panel.classList.toggle("is-visible", panel.id === "view-" + viewName);
+      });
+      if (viewName === "trombinoscope") {
+        renderMembers();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    function updateHeroPhotoDisplay(customDataUrl) {
+      const img = document.getElementById("heroPhotoImg");
+      const resetBtn = document.getElementById("resetHeroPhotoBtn");
+      if (customDataUrl) {
+        img.src = customDataUrl;
+        resetBtn.style.display = "inline-flex";
+      } else {
+        img.src = DEFAULT_HERO_SVG;
+        resetBtn.style.display = "none";
+      }
+    }
+
+    function fillFormWithProfile(p) {
+      if (!p) return;
+      document.getElementById("firstName").value = p.firstName || "";
+      document.getElementById("lastName").value = p.lastName || "";
+      document.getElementById("boatName").value = p.boatName || "";
+      document.getElementById("portName").value = p.portName || "";
+      document.getElementById("phone").value = p.phone || "";
+      document.getElementById("email").value = p.email || "";
+      document.getElementById("role").value = p.role || "Propriétaire / Skipper";
+      document.getElementById("notes").value = p.notes || "";
+      currentPhotoData = p.photo || "";
+      document.getElementById("avatarPreview").src = p.photo || DEFAULT_AVATAR;
+    }
+
+    function refreshProfileBanner() {
+      const banner = document.getElementById("profileStatusBanner");
+      const text = document.getElementById("profileStatusText");
+      if (singleProfile && (singleProfile.firstName || singleProfile.lastName)) {
+        const boatInfo = singleProfile.boatName ? ` (${singleProfile.boatName})` : "";
+        text.textContent = `Fiche enregistrée : ${singleProfile.firstName} ${singleProfile.lastName}${boatInfo}`;
+        banner.style.display = "flex";
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
+    function loadData() {
+      singleProfile = null;
+      members = [];
+      currentPhotoData = "";
+      expandedMemberIds.clear();
+      activePhoneMenuMemberId = null;
+      document.getElementById("avatarPreview").src = DEFAULT_AVATAR;
+      try {
+        const savedProfile = localStorage.getItem(SINGLE_PROFILE_KEY);
+        if (savedProfile) {
+          singleProfile = JSON.parse(savedProfile);
+          fillFormWithProfile(singleProfile);
+        }
+        const savedMembers = localStorage.getItem(MEMBERS_LIST_KEY);
+        if (savedMembers) {
+          // retire les trois membres de démonstration des anciennes versions
+          const cleaned = JSON.parse(savedMembers).filter((x) => !["ycl-1", "ycl-2", "ycl-3"].includes(x && x.id));
+          members = deduplicateAndSortMembers(cleaned);
+          saveMembersList();
+        }
+        updateHeroPhotoDisplay(localStorage.getItem(HERO_PHOTO_KEY));
+      } catch (e) {
+        members = [];
+        updateHeroPhotoDisplay(null);
+      }
+      refreshProfileBanner();
+    }
+
+    function saveMembersList() {
+      members = deduplicateAndSortMembers(members);
+      try {
+        localStorage.setItem(MEMBERS_LIST_KEY, JSON.stringify(members));
+      } catch (err) {
+        try {
+          const light = members.map((m) => (m.photo && m.photo.length > 150000) ? Object.assign({}, m, { photo: "" }) : m);
+          localStorage.setItem(MEMBERS_LIST_KEY, JSON.stringify(light));
+          showToast("Stockage presque plein : les photos trop lourdes ne sont pas sauvegardées.");
+        } catch (err2) {
+          showToast("Liste affichée en mémoire, mais stockage du navigateur plein pour la sauvegarde.");
+        }
+      }
+    }
+
+    function fitImageUnderLimit(file, startMaxSize, onReady) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          let maxDim = startMaxSize;
+          let quality = 0.78;
+          let resultUrl = "";
+
+          for (let attempt = 0; attempt < 6; attempt++) {
+            const canvas = document.createElement("canvas");
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxDim) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else if (h >= w && h > maxDim) {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resultUrl = canvas.toDataURL("image/jpeg", quality);
+
+            if (resultUrl.length < 900000) {
+              break;
+            }
+            maxDim = Math.round(maxDim * 0.75);
+            quality = Math.max(0.55, Number((quality - 0.08).toFixed(2)));
+          }
+          onReady(resultUrl);
+        };
+        img.onerror = function () { showToast("Image illisible, choisissez un autre fichier."); };
+        img.src = e.target.result;
+      };
+      reader.onerror = function () { showToast("Impossible de lire l'image."); };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("heroPhotoInput").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      fitImageUnderLimit(file, 800, (dataUrl) => {
+        updateHeroPhotoDisplay(dataUrl);
+        try {
+          localStorage.setItem(HERO_PHOTO_KEY, dataUrl);
+          showToast("Photo d'accueil enregistrée !");
+        } catch (err) {
+          showToast("Photo affichée (espace de stockage du navigateur plein).");
+        }
+      });
+      e.target.value = "";
+    });
+
+    document.getElementById("resetHeroPhotoBtn").addEventListener("click", function () {
+      localStorage.removeItem(HERO_PHOTO_KEY);
+      updateHeroPhotoDisplay(null);
+      showToast("Illustration par défaut restaurée !");
+    });
+
+    document.getElementById("memberPhotoInput").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      fitImageUnderLimit(file, 320, (dataUrl) => {
+        currentPhotoData = dataUrl;
+        document.getElementById("avatarPreview").src = dataUrl;
+      });
+      e.target.value = "";
+    });
+
+    function collectFormProfile() {
+      return {
+        id: getMemberUid(),
+        firstName: document.getElementById("firstName").value.trim(),
+        lastName: document.getElementById("lastName").value.trim(),
+        boatName: document.getElementById("boatName").value.trim(),
+        portName: document.getElementById("portName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        role: document.getElementById("role").value,
+        notes: document.getElementById("notes").value.trim(),
+        photo: currentPhotoData,
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    document.getElementById("memberForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      createImportFileFromProfile();
+    });
+
+    function deleteSingleProfile() {
+      const delBtn = document.getElementById("delProfileBtn");
+      if (delBtn && delBtn.dataset.ask !== "1") {
+        delBtn.dataset.ask = "1";
+        delBtn.textContent = "⚠️ Confirmer l'effacement";
+        clearTimeout(window.__delProfileTimer);
+        window.__delProfileTimer = setTimeout(() => {
+          delBtn.dataset.ask = "";
+          delBtn.textContent = "🗑️ Effacer ma fiche";
+        }, 5000);
+        return;
+      }
+      clearTimeout(window.__delProfileTimer);
+      if (delBtn) { delBtn.dataset.ask = ""; delBtn.textContent = "🗑️ Effacer ma fiche"; }
+      singleProfile = null;
+      localStorage.removeItem(SINGLE_PROFILE_KEY);
+      localStorage.removeItem(MEMBER_UID_KEY);
+      document.getElementById("acceptAuthCheckbox").checked = false;
+      document.getElementById("memberForm").reset();
+      currentPhotoData = "";
+      document.getElementById("avatarPreview").src = DEFAULT_AVATAR;
+      refreshProfileBanner();
+      showToast("Fiche personnelle effacée.");
+    }
+
+    function createImportFileFromProfile() {
+      const accepted = document.getElementById("acceptAuthCheckbox").checked;
+      if (!accepted) {
+        showToast("Veuillez d'abord cocher « J'ai lu et j'accepte ».");
+        return;
+      }
+
+      const sourceProfile = collectFormProfile();
+      if (!sourceProfile.firstName || !sourceProfile.lastName) {
+        showToast("Renseignez d'abord votre prénom et votre nom avant de créer le fichier d'envoi.");
+        return;
+      }
+
+      singleProfile = sourceProfile;
+      try {
+        localStorage.setItem(SINGLE_PROFILE_KEY, JSON.stringify(singleProfile));
+      } catch (err) { }
+      refreshProfileBanner();
+
+      const p = sourceProfile;
+      const exportPayload = [{
+        id: p.id,
+        firstName: p.firstName,
+        lastName: p.lastName,
+        phone: p.phone,
+        email: p.email,
+        boat: p.boatName,
+        harbor: p.portName,
+        bio: p.notes,
+        role: p.role,
+        photo: p.photo
+      }];
+
+      const slugName = [sourceProfile.firstName, sourceProfile.lastName]
+        .filter(Boolean)
+        .join("-")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-]/g, "");
+
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `envoi-membre-${slugName || "ycl"}.json`;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 3000);
+      showToast("Fichier créé (dossier Téléchargements). Transmettez-le au Yacht Club.");
+    }
+
+    function toggleMemberDetails(id) {
+      if (!id) return;
+      if (expandedMemberIds.has(id)) {
+        expandedMemberIds.delete(id);
+        if (activePhoneMenuMemberId === id) {
+          activePhoneMenuMemberId = null;
+        }
+      } else {
+        expandedMemberIds.add(id);
+      }
+      renderMembers();
+    }
+
+    function togglePhoneMenu(id) {
+      if (!id) return;
+      if (!expandedMemberIds.has(id)) {
+        expandedMemberIds.add(id);
+      }
+      activePhoneMenuMemberId = activePhoneMenuMemberId === id ? null : id;
+      renderMembers();
+    }
+
+    let lastDeletedRecord = null;
+
+    function undoDeleteMember() {
+      if (!lastDeletedRecord) return;
+      const restored = lastDeletedRecord;
+      lastDeletedRecord = null;
+      members = deduplicateAndSortMembers([...members, restored]);
+      saveMembersList();
+      renderMembers();
+      showToast("Fiche restaurée.");
+    }
+
+    function deleteMemberCard(id, slotIndex) {
+      let idxToRemove = -1;
+      if (id) {
+        idxToRemove = members.findIndex((m) => m.id === id);
+      }
+      if (idxToRemove === -1 && typeof slotIndex === "number" && slotIndex >= 0 && slotIndex < members.length) {
+        idxToRemove = slotIndex;
+      }
+      if (idxToRemove === -1) {
+        showToast("Impossible d'identifier la fiche à retirer.");
+        return;
+      }
+
+      const [removed] = members.splice(idxToRemove, 1);
+      lastDeletedRecord = removed;
+      if (removed && removed.id) {
+        expandedMemberIds.delete(removed.id);
+        if (activePhoneMenuMemberId === removed.id) {
+          activePhoneMenuMemberId = null;
+        }
+      }
+      saveMembersList();
+      renderMembers();
+
+      const toast = document.getElementById("toast");
+      toast.innerHTML = `Fiche retirée. <button type="button" onclick="undoDeleteMember()" style="margin-left:8px;background:#38bdf8;color:#0f172a;border:none;border-radius:999px;padding:3px 10px;font-weight:700;cursor:pointer;">Annuler</button>`;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 4500);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function safeImageUrl(src) {
+      const v = String(src || "").trim();
+      if (!v) return DEFAULT_AVATAR;
+      if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(v) || /^data:image\/svg\+xml/i.test(v) || /^https?:\/\//i.test(v) || /^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif)$/i.test(v)) {
+        return escapeHtml(v);
+      }
+      return DEFAULT_AVATAR;
+    }
+
+    function renderMembers() {
+      const sortedAll = sortMembersByFirstName(members);
+      const query = normalizeKeyPart(document.getElementById("searchInput").value);
+      const filtered = sortedAll.filter((m) => {
+        const text = normalizeKeyPart([m.firstName, m.lastName, m.boatName, m.portName, m.phone, m.email, m.role, m.notes]
+          .join(" "));
+        return text.includes(query);
+      });
+
+      document.getElementById("memberCount").textContent = filtered.length;
+      const container = document.getElementById("membersList");
+
+      if (filtered.length === 0) {
+        container.innerHTML = "<p class=\"section-lead\">Aucune fiche trouvée.</p>";
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((m, filteredIdx) => {
+          const isOpen = expandedMemberIds.has(m.id);
+          const showPhoneChoices = activePhoneMenuMemberId === m.id;
+          const cleanPhone = (m.phone || "").replace(/[^+\d]/g, "");
+          const boatPortLine = [m.boatName, m.portName].filter(Boolean).join(" · ");
+          const safeId = escapeHtml(m.id);
+          const displayName = `${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}`.trim() || "Membre";
+          const avatarSrc = safeImageUrl(m.photo);
+
+          const quickTags = [];
+          if (m.role) quickTags.push(`<span class="quick-pill">🏷️ ${escapeHtml(m.role)}</span>`);
+          if (m.phone) quickTags.push(`<span class="quick-pill">📞 ${escapeHtml(m.phone)}</span>`);
+          if (m.email) quickTags.push(`<span class="quick-pill">✉️ ${escapeHtml(m.email)}</span>`);
+
+          const detailParts = [];
+          if (m.boatName) {
+            detailParts.push(`<div class="detail-line"><span class="detail-label">⛵ Bateau :</span><span class="detail-value">${escapeHtml(m.boatName)}</span></div>`);
+          }
+          if (m.portName) {
+            detailParts.push(`<div class="detail-line"><span class="detail-label">⚓ Port :</span><span class="detail-value">${escapeHtml(m.portName)}</span></div>`);
+          }
+          if (m.phone) {
+            detailParts.push(`
+              <div class="detail-line">
+                <span class="detail-label">📞 Tél. :</span>
+                <div class="phone-picker-wrap">
+                  <button
+                    type="button"
+                    class="phone-pill-btn"
+                    data-phone-id="${safeId}"
+                  >
+                    <span>${escapeHtml(m.phone)}</span>
+                    <span>▾</span>
+                  </button>
+
+                  <div class="phone-choice-menu ${showPhoneChoices ? "is-visible" : ""}">
+                    ${
+                      cleanPhone
+                        ? `<a href="tel:${cleanPhone}" class="choice-action-link choice-call">📞 Appeler</a>
+                           <a href="sms:${cleanPhone}" class="choice-action-link choice-sms">💬 Envoyer un SMS</a>`
+                        : `<span class="member-meta">Numéro non composé</span>`
+                    }
+                  </div>
+                </div>
+              </div>
+            `);
+          }
+          if (m.email) {
+            detailParts.push(`<div class="detail-line"><span class="detail-label">✉️ E-mail :</span><a href="mailto:${escapeHtml(m.email)}" class="detail-email-link">${escapeHtml(m.email)}</a></div>`);
+          }
+          if (m.role) {
+            detailParts.push(`<div class="detail-line"><span class="detail-label">🏷️ Rôle :</span><span class="detail-value">${escapeHtml(m.role)}</span></div>`);
+          }
+          if (m.notes) {
+            detailParts.push(`<div class="member-notes">${escapeHtml(m.notes)}</div>`);
+          }
+          if (detailParts.length === 0) {
+            detailParts.push(`<div class="member-meta">Aucune coordonnée ou information complémentaire renseignée sur cette fiche.</div>`);
+          }
+
+          return `
+            <article class="member-card" data-readonly="true">
+              <div class="member-header-row">
+                <div class="member-identity">
+                  <img src="${avatarSrc}" alt="${displayName}" class="member-avatar" onerror="this.onerror=null;this.src=DEFAULT_AVATAR;" />
+                  <div class="member-info">
+                    <div class="member-name">${displayName}</div>
+                    ${boatPortLine ? `<div class="member-subtitle">⛵ ${escapeHtml(boatPortLine)}</div>` : ""}
+                    ${quickTags.length ? `<div class="member-quick-meta">${quickTags.join("")}</div>` : ""}
+                  </div>
+                </div>
+
+                <div class="member-side-buttons">
+                  <button
+                    type="button"
+                    class="icon-action-btn btn-eye ${isOpen ? "is-open" : ""}"
+                    title="${isOpen ? "Masquer les informations" : "Voir les informations"}"
+                    aria-label="${isOpen ? "Masquer les informations de " + displayName : "Voir les informations de " + displayName}"
+                    aria-expanded="${isOpen ? "true" : "false"}"
+                    data-eye-id="${safeId}"
+                  >${isOpen ? "▲" : "👁️"}</button>
+
+                  <button
+                    type="button"
+                    class="icon-action-btn btn-trash"
+                    title="Retirer de l'affichage local"
+                    aria-label="Retirer de l'affichage local"
+                    data-delete-id="${safeId}"
+                    data-delete-idx="${filteredIdx}"
+                  >🗑️</button>
+                </div>
+              </div>
+
+              <div class="member-details ${isOpen ? "is-open" : ""}">
+                ${detailParts.join("")}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderMembers);
+
+    document.getElementById("membersList").addEventListener("click", function (e) {
+      const eyeBtn = e.target.closest("[data-eye-id]");
+      if (eyeBtn) {
+        toggleMemberDetails(eyeBtn.dataset.eyeId);
+        return;
+      }
+      const phoneBtn = e.target.closest("[data-phone-id]");
+      if (phoneBtn) {
+        togglePhoneMenu(phoneBtn.dataset.phoneId);
+        return;
+      }
+      const delBtn = e.target.closest("[data-delete-id]");
+      if (delBtn) {
+        deleteMemberCard(delBtn.dataset.deleteId, Number(delBtn.dataset.deleteIdx));
+      }
+    });
+
+    function extractImportList(parsed) {
+      if (Array.isArray(parsed)) return parsed;
+      if (!parsed || typeof parsed !== "object") return [];
+      for (const key of ["trombinoscope", "membres", "members", "adherents", "fiches", "items", "records", "list"]) {
+        if (Array.isArray(parsed[key])) return parsed[key];
+      }
+      for (const wrapperKey of ["data", "export", "payload"]) {
+        const sub = parsed[wrapperKey];
+        if (sub && typeof sub === "object") {
+          if (Array.isArray(sub)) return sub;
+          for (const key of ["trombinoscope", "membres", "members", "adherents", "fiches", "items", "records", "list"]) {
+            if (Array.isArray(sub[key])) return sub[key];
+          }
+          return [sub];
+        }
+      }
+      if (parsed.fiche && typeof parsed.fiche === "object") return [parsed.fiche];
+      if (parsed.member && typeof parsed.member === "object") return [parsed.member];
+      return [parsed];
+    }
+
+    async function importFiles() {
+      const input = document.getElementById("importJsonInput");
+      if (!input.files || input.files.length === 0) {
+        showToast("Sélectionnez d'abord au moins un fichier .json");
+        return;
+      }
+
+      const existingMap = new Map();
+      members.forEach((m) => {
+        const k = getMemberDedupeKey(m);
+        if (k) existingMap.set(k, m);
+      });
+
+      let added = 0;
+      let updated = 0;
+      let invalid = 0;
+
+      for (const file of input.files) {
+        try {
+          const rawText = await file.text();
+          const cleanedJson = String(rawText).replace(/^\uFEFF/, "");
+          const parsed = JSON.parse(cleanedJson);
+          const list = extractImportList(parsed);
+
+          list.forEach((rawItem, idx) => {
+            const normalizedItem = normalizeMemberItem(rawItem, idx);
+            if (!normalizedItem) return;
+            const key = getMemberDedupeKey(normalizedItem);
+            if (!key) return;
+
+            if (existingMap.has(key)) {
+              existingMap.set(key, mergeMemberRecords(existingMap.get(key), normalizedItem));
+              updated++;
+            } else {
+              existingMap.set(key, normalizedItem);
+              added++;
+            }
+          });
+        } catch (err) {
+          console.error(err);
+          invalid++;
+        }
+      }
+
+      members = deduplicateAndSortMembers(Array.from(existingMap.values()));
+      saveMembersList();
+      showToast(`Import validé : ${added} ajouté(s), ${updated} mis à jour` + (invalid ? `, ${invalid} fichier(s) illisible(s) ignoré(s).` : "."));
+      switchView("trombinoscope");
+    }
+
+    document.getElementById("importJsonInput").addEventListener("change", async function () {
+      if (this.files && this.files.length > 0) {
+        await importFiles();
+        this.value = "";
+      }
+    });
+
+    loadData();
+    renderMembers();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
